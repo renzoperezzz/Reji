@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cedegal — Estudio Jurídico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#10192c;
+    --ink-soft:#3d4658;
+    --paper:#eeeae1;
+    --paper-raised:#f6f3ec;
+    --brass:#9c7a3c;
+    --brass-dark:#7c611f;
+    --line:#c7bfae;
+    --burgundy:#5f2a2f;
+    --radius:0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+  }
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  h1,h2,h3,.display{font-family:'Fraunces', serif;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  img{max-width:100%; display:block;}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(238,234,225,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    height:76px;
+  }
+  .logo{
+    font-family:'Fraunces', serif; font-weight:600; font-size:1.35rem;
+    letter-spacing:0.02em;
+  }
+  .logo span{color:var(--brass-dark);}
+  nav.links{display:flex; gap:36px;}
+  nav.links a{
+    font-size:0.82rem; text-transform:uppercase; letter-spacing:0.09em;
+    color:var(--ink-soft); position:relative; padding-bottom:4px;
+  }
+  nav.links a::after{
+    content:''; position:absolute; left:0; bottom:0; height:1px; width:0;
+    background:var(--brass-dark); transition:width .25s ease;
+  }
+  nav.links a:hover::after{width:100%;}
+  .menu-btn{display:none; background:none; border:none; cursor:pointer;}
+  .menu-btn span{display:block; width:24px; height:1.5px; background:var(--ink); margin:5px 0;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:96px 0 60px;
+    display:grid; grid-template-columns:1.15fr 0.65fr; gap:60px; align-items:start;
+  }
+  .eyebrow{
+    font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--brass-dark); margin-bottom:22px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:26px; height:1px; background:var(--brass-dark);}
+  h1.hero-title{
+    font-size:clamp(2.4rem, 4.6vw, 3.7rem);
+    font-weight:500; line-height:1.08; letter-spacing:-0.01em;
+    max-width:16ch;
+  }
+  .hero-sub{
+    margin-top:26px; max-width:46ch; color:var(--ink-soft); font-size:1.05rem;
+  }
+  .hero-cta{display:flex; gap:18px; margin-top:38px;}
+  .btn{
+    padding:14px 26px; font-size:0.85rem; letter-spacing:0.04em;
+    border:1px solid var(--ink); transition:all .2s ease; cursor:pointer;
+  }
+  .btn-primary{background:var(--ink); color:var(--paper-raised);}
+  .btn-primary:hover{background:var(--brass-dark); border-color:var(--brass-dark);}
+  .btn-ghost{background:transparent; color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:var(--paper-raised);}
+
+  /* seal signature element */
+  .seal-wrap{display:flex; justify-content:center; padding-top:10px;}
+  .seal{
+    width:190px; height:190px; border-radius:50%;
+    border:1.5px solid var(--brass-dark);
+    display:flex; align-items:center; justify-content:center;
+    position:relative; transition:transform .6s ease;
+  }
+  .seal:hover{transform:rotate(8deg);}
+  .seal::before{
+    content:''; position:absolute; inset:10px; border:1px solid var(--line); border-radius:50%;
+  }
+  .seal svg{width:150px; height:150px;}
+  .seal-center{
+    position:absolute; font-family:'Fraunces',serif; font-size:0.7rem; letter-spacing:0.06em;
+    text-align:center; color:var(--ink); line-height:1.3;
+  }
+
+  /* ---------- ficha (registry card) ---------- */
+  .ficha{
+    border-top:1px solid var(--ink); border-bottom:1px solid var(--ink);
+    background:var(--paper-raised);
+  }
+  .ficha .wrap{
+    display:grid; grid-template-columns:repeat(4,1fr);
+  }
+  .ficha-item{
+    padding:30px 28px; border-left:1px solid var(--line);
+  }
+  .ficha-item:first-child{border-left:none;}
+  .ficha-label{
+    font-size:0.68rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--ink-soft);
+    margin-bottom:8px;
+  }
+  .ficha-value{font-family:'IBM Plex Mono', monospace; font-size:1.3rem; color:var(--brass-dark);}
+
+  /* ---------- section shared ---------- */
+  section{padding:100px 0;}
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:56px; gap:24px; border-bottom:1px solid var(--line); padding-bottom:22px;
+  }
+  .section-head .eyebrow{margin-bottom:10px;}
+  .section-head h2{font-size:clamp(1.7rem,3vw,2.3rem); font-weight:500;}
+  .section-note{max-width:32ch; font-size:0.9rem; color:var(--ink-soft); text-align:right;}
+
+  /* ---------- practice areas as articles ---------- */
+  .articles{border-top:1px solid var(--ink);}
+  .article{
+    display:grid; grid-template-columns:110px 1fr 1.3fr; gap:32px;
+    padding:34px 0; border-bottom:1px solid var(--line);
+    transition:background .2s ease;
+  }
+  .article:hover{background:var(--paper-raised);}
+  .article-num{
+    font-family:'IBM Plex Mono',monospace; color:var(--brass-dark); font-size:0.95rem; padding-top:4px;
+  }
+  .article h3{font-size:1.25rem; font-weight:500;}
+  .article p{color:var(--ink-soft); font-size:0.95rem; max-width:52ch;}
+
+  /* ---------- team ---------- */
+  .team-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .team-card{background:var(--paper); padding:30px 24px;}
+  .monogram{
+    width:56px; height:56px; background:var(--ink); color:var(--paper-raised);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-size:1.1rem; margin-bottom:20px;
+  }
+  .team-card h3{font-size:1.05rem; font-weight:500; margin-bottom:4px;}
+  .team-role{font-size:0.8rem; color:var(--brass-dark); margin-bottom:14px;}
+  .team-meta{font-size:0.78rem; color:var(--ink-soft);}
+  .team-meta .mono{display:block; margin-top:6px; font-size:0.72rem; letter-spacing:0.03em;}
+
+  /* ---------- news ---------- */
+  .news-list{border-top:1px solid var(--ink);}
+  .news-item{
+    display:grid; grid-template-columns:130px 1fr auto; gap:28px; align-items:baseline;
+    padding:26px 0; border-bottom:1px solid var(--line);
+  }
+  .news-date{font-family:'IBM Plex Mono',monospace; font-size:0.82rem; color:var(--ink-soft);}
+  .news-item h3{font-size:1.05rem; font-weight:500;}
+  .news-item p{color:var(--ink-soft); font-size:0.88rem; margin-top:4px; max-width:60ch;}
+  .news-tag{
+    font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em;
+    color:var(--brass-dark); border:1px solid var(--brass-dark); padding:5px 10px; height:fit-content;
+  }
+
+  /* ---------- contact ---------- */
+  .contact-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:60px;
+  }
+  .contact-block h3{font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--brass-dark); margin-bottom:14px;}
+  .contact-block p{color:var(--ink-soft); font-size:0.95rem; margin-bottom:6px;}
+  .contact-form{display:flex; flex-direction:column; gap:16px;}
+  .contact-form input, .contact-form textarea{
+    background:transparent; border:none; border-bottom:1px solid var(--line);
+    padding:12px 2px; font-family:'Inter',sans-serif; font-size:0.95rem; color:var(--ink);
+  }
+  .contact-form input:focus, .contact-form textarea:focus{
+    outline:none; border-bottom-color:var(--brass-dark);
+  }
+  .contact-form label{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-soft);}
+
+  footer{
+    border-top:1px solid var(--ink); padding:50px 0 30px;
+  }
+  .foot-grid{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:24px;}
+  .foot-cols{display:flex; gap:70px;}
+  .foot-col h4{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-soft); margin-bottom:14px;}
+  .foot-col a{display:block; font-size:0.85rem; margin-bottom:8px; color:var(--ink);}
+  .foot-col a:hover{color:var(--brass-dark);}
+  .foot-bottom{
+    margin-top:50px; padding-top:20px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; font-size:0.75rem; color:var(--ink-soft); flex-wrap:wrap; gap:10px;
+  }
+
+  /* reveal on scroll */
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (max-width: 900px){
+    .hero{grid-template-columns:1fr; gap:40px;}
+    .seal-wrap{justify-content:flex-start;}
+    .ficha .wrap{grid-template-columns:repeat(2,1fr);}
+    .ficha-item:nth-child(3){border-left:none;}
+    .team-grid{grid-template-columns:repeat(2,1fr);}
+    .contact-grid{grid-template-columns:1fr;}
+    .article{grid-template-columns:50px 1fr; }
+    .article p{grid-column:2/3;}
+    nav.links{
+      position:fixed; top:76px; left:0; right:0; background:var(--paper);
+      flex-direction:column; padding:20px 32px; gap:18px; border-bottom:1px solid var(--line);
+      transform:translateY(-120%); transition:transform .3s ease;
+    }
+    nav.links.open{transform:translateY(0);}
+    .menu-btn{display:block;}
+    .news-item{grid-template-columns:1fr; gap:8px;}
+    .foot-cols{gap:40px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">CEDE<span>GAL</span></a>
+    <nav class="links" id="navLinks">
+      <a href="#inicio">Inicio</a>
+      <a href="#areas">Áreas de práctica</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#noticias">Noticias</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section id="inicio" class="hero wrap">
+    <div>
+      <p class="eyebrow">Estudio Cedegal · Lima, Perú</p>
+      <h1 class="hero-title">Cada asunto, redactado con la exactitud de un contrato bien hecho.</h1>
+      <p class="hero-sub">Cedegal asesora a empresas, inversionistas y entidades públicas en operaciones complejas, con un enfoque técnico y una relación cercana con cada cliente.</p>
+      <div class="hero-cta">
+        <a href="#areas" class="btn btn-primary">Ver áreas de práctica</a>
+        <a href="#contacto" class="btn btn-ghost">Escríbenos</a>
+      </div>
+    </div>
+    <div class="seal-wrap">
+      <div class="seal">
+        <svg viewBox="0 0 200 200">
+          <defs>
+            <path id="circlePath" d="M 100,100 m -78,0 a 78,78 0 1,1 156,0 a 78,78 0 1,1 -156,0"/>
+          </defs>
+          <text font-family="IBM Plex Mono" font-size="10" letter-spacing="3" fill="#7c611f">
+            <textPath href="#circlePath" startOffset="0%">ESTUDIO CEDEGAL · LIMA · PERÚ · FUNDADO 1998 ·</textPath>
+          </text>
+        </svg>
+        <div class="seal-center">CEDEGAL<br>ABOGADOS</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FICHA / REGISTRY STRIP -->
+  <div class="ficha">
+    <div class="wrap">
+      <div class="ficha-item">
+        <div class="ficha-label">Fundación</div>
+        <div class="ficha-value">1998</div>
+      </div>
+      <div class="ficha-item">
+        <div class="ficha-label">Abogados</div>
+        <div class="ficha-value">64</div>
+      </div>
+      <div class="ficha-item">
+        <div class="ficha-label">Áreas de práctica</div>
+        <div class="ficha-value">08</div>
+      </div>
+      <div class="ficha-item">
+        <div class="ficha-label">Sede</div>
+        <div class="ficha-value">San Isidro</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRACTICE AREAS -->
+  <section id="areas" class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Áreas de práctica</p>
+        <h2>Ocho especialidades, un mismo criterio</h2>
+      </div>
+      <p class="section-note">Organizamos nuestra práctica como un código: cada área responde a un tipo de necesidad, con equipos dedicados y sin generalistas de por medio.</p>
+    </div>
+    <div class="articles">
+      <div class="article reveal">
+        <div class="article-num">Art. I</div>
+        <h3>Corporativo &amp; M&amp;A</h3>
+        <p>Fusiones, adquisiciones, reorganizaciones societarias y estructuración de inversiones locales y transfronterizas.</p>
+      </div>
+      <div class="article reveal">
+        <div class="article-num">Art. II</div>
+        <h3>Bancario y financiero</h3>
+        <p>Financiamientos estructurados, mercado de capitales, fideicomisos y regulación de entidades financieras.</p>
+      </div>
+      <div class="article reveal">
+        <div class="article-num">Art. III</div>
+        <h3>Laboral</h3>
+        <p>Relaciones colectivas, procesos de reestructuración de personal y cumplimiento normativo laboral.</p>
+      </div>
+      <div class="article reveal">
+        <div class="article-num">Art. IV</div>
+        <h3>Tributario</h3>
+        <p>Planeamiento fiscal, procedimientos ante Sunat y litigio tributario ante instancias administrativas y judiciales.</p>
+      </div>
+      <div class="article reveal">
+        <div class="article-num">Art. V</div>
+        <h3>Litigios y arbitraje</h3>
+        <p>Representación en controversias comerciales, civiles y arbitrajes nacionales e internacionales.</p>
+      </div>
+      <div class="article reveal">
+        <div class="article-num">Art. VI</div>
+        <h3>Regulatorio y competencia</h3>
+        <p>Asesoría ante organismos reguladores, procedimientos de libre competencia y protección al consumidor.</p>
+      </div>
+      <div class="article reveal">
+        <div class="article-num">Art. VII</div>
+        <h3>Inmobiliario y construcción</h3>
+        <p>Estructuración de proyectos inmobiliarios, contratos de construcción y saneamiento de predios.</p>
+      </div>
+      <div class="article reveal">
+        <div class="article-num">Art. VIII</div>
+        <h3>Propiedad intelectual</h3>
+        <p>Registro y defensa de marcas y patentes, contratos de licencia y protección de datos personales.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="equipo" class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Equipo</p>
+        <h2>Socios que llevan el caso, no solo la firma</h2>
+      </div>
+      <p class="section-note">Cada socio supervisa personalmente los asuntos de su área, del primer borrador al cierre.</p>
+    </div>
+    <div class="team-grid reveal">
+      <div class="team-card">
+        <div class="monogram">MR</div>
+        <h3>Mariana Rossi Del Águila</h3>
+        <p class="team-role">Socia — Corporativo &amp; M&amp;A</p>
+        <p class="team-meta">Más de 18 años asesorando operaciones de fusión y adquisición en minería y energía.
+          <span class="mono">CAL N.° 28451</span>
+        </p>
+      </div>
+      <div class="team-card">
+        <div class="monogram">JT</div>
+        <h3>Jorge Tovar Salcedo</h3>
+        <p class="team-role">Socio — Bancario y Financiero</p>
+        <p class="team-meta">Especialista en financiamientos estructurados y mercado de capitales.
+          <span class="mono">CAL N.° 25109</span>
+        </p>
+      </div>
+      <div class="team-card">
+        <div class="monogram">LC</div>
+        <h3>Lucía Castañeda Ibáñez</h3>
+        <p class="team-role">Socia — Litigios y Arbitraje</p>
+        <p class="team-meta">Representa a clientes en controversias comerciales complejas y arbitrajes CCI.
+          <span class="mono">CAL N.° 31287</span>
+        </p>
+      </div>
+      <div class="team-card">
+        <div class="monogram">FA</div>
+        <h3>Fernando Aliaga Prado</h3>
+        <p class="team-role">Socio — Tributario</p>
+        <p class="team-meta">Asesor en planeamiento fiscal y procedimientos contenciosos ante Sunat.
+          <span class="mono">CAL N.° 26934</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="noticias" class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Noticias</p>
+        <h2>Boletín Cedegal</h2>
+      </div>
+      <p class="section-note">Novedades normativas y movimientos del estudio.</p>
+    </div>
+    <div class="news-list reveal">
+      <div class="news-item">
+        <div class="news-date">14 AGO 2026</div>
+        <div>
+          <h3>Cedegal asesora en la adquisición de una cartera minera en el sur del país</h3>
+          <p>El equipo de Corporativo &amp; M&amp;A cerró una operación transfronteriza de adquisición de activos en el sector minero.</p>
+        </div>
+        <div class="news-tag">M&amp;A</div>
+      </div>
+      <div class="news-item">
+        <div class="news-date">02 JUL 2026</div>
+        <div>
+          <h3>Cambios en el reglamento de fiscalización laboral: qué deben revisar las empresas</h3>
+          <p>Un análisis del equipo Laboral sobre los nuevos criterios de fiscalización y sus implicancias prácticas.</p>
+        </div>
+        <div class="news-tag">Laboral</div>
+      </div>
+      <div class="news-item">
+        <div class="news-date">19 MAY 2026</div>
+        <div>
+          <h3>Lucía Castañeda es reconocida entre las abogadas líderes en arbitraje</h3>
+          <p>La socia del área de Litigios y Arbitraje fue distinguida por un directorio internacional de abogados.</p>
+        </div>
+        <div class="news-tag">Reconocimientos</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contacto" class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Contacto</p>
+        <h2>Conversemos sobre su caso</h2>
+      </div>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-block">
+        <h3>Oficina Lima</h3>
+        <p>Av. Rivera Navarrete 501, piso 12</p>
+        <p>San Isidro, Lima, Perú</p>
+        <p style="margin-top:18px;">contacto@cedegal.pe</p>
+        <p>+51 1 611 0000</p>
+        <h3 style="margin-top:34px;">Horario de atención</h3>
+        <p>Lunes a viernes, 9:00 a.m. – 6:30 p.m.</p>
+      </div>
+      <form class="contact-form" onsubmit="event.preventDefault(); this.reset(); document.getElementById('formMsg').textContent='Mensaje enviado. Le responderemos en menos de 48 horas.';">
+        <div>
+          <label for="nombre">Nombre</label>
+          <input id="nombre" type="text" required>
+        </div>
+        <div>
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" type="email" required>
+        </div>
+        <div>
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Enviar mensaje</button>
+        <p id="formMsg" class="mono" style="font-size:0.8rem; color:var(--brass-dark);"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo">CEDE<span>GAL</span></a>
+        <p style="margin-top:10px; max-width:28ch; font-size:0.85rem; color:var(--ink-soft);">Estudio jurídico de servicio completo con sede en Lima, Perú.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>Estudio</h4>
+          <a href="#areas">Áreas de práctica</a>
+          <a href="#equipo">Equipo</a>
+          <a href="#noticias">Noticias</a>
+        </div>
+        <div class="foot-col">
+          <h4>Contacto</h4>
+          <a href="mailto:contacto@cedegal.pe">contacto@cedegal.pe</a>
+          <a href="tel:+51116110000">+51 1 611 0000</a>
+          <a href="#contacto">San Isidro, Lima</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Cedegal Abogados. Todos los derechos reservados.</span>
+      <span class="mono">CEDEGAL / LIMA / PE</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
